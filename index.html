@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protège Nezuko ! – Ch. 2 : L’origine des caractères</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f0fdf4;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1a1a2e;display:flex;justify-content:center;padding:14px}
+  #jeu{width:100%;max-width:720px;border:2px solid #1a1a2e;border-radius:12px;background:#fff;padding:16px 18px}
+  h1{font-size:20px;margin:0 0 4px}
+  .sous{font-size:13px;color:#475569;margin:0 0 10px}
+  #hud{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:8px}
+  svg{width:100%;height:auto;border:2px solid #1a1a2e;border-radius:10px;display:block;background:#1e1b4b}
+  #carte{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:12px 14px;margin-top:12px}
+  #q{font-weight:700;margin:0 0 10px;font-size:16px}
+  .rep{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:8px;border:1px solid #c4b5fd;background:#fff;font-size:15px;cursor:pointer;font-family:inherit}
+  .rep:hover:not(:disabled){background:#ede9fe}
+  .rep.bon{background:#bbf7d0;border-color:#16a34a}
+  .rep.mauvais{background:#fecaca;border-color:#dc2626}
+  #expl{margin-top:8px;font-size:14px;min-height:20px}
+  button.btn{margin-top:10px;background:#047857;color:#fff;border:0;border-radius:10px;padding:10px 20px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  #fin{display:none;text-align:center;padding:14px}
+  #fin h2{margin:6px 0}
+  #nez,#dem{transition:transform .9s ease}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .bob{animation:bob 1.2s ease-in-out infinite}
+  .bob2{animation:bob .8s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div id="jeu">
+  <h1>🎋 Protège Nezuko !</h1>
+  <p class="sous">Ch. 2 : L’origine des caractères · Chaque bonne réponse fait avancer Nezuko vers la boîte de Tanjiro. Chaque erreur rapproche le démon… 3 erreurs et il l’attrape !</p>
+  <div id="hud"><span id="vies">❤️❤️❤️</span><span id="prog"></span></div>
+
+  <svg viewBox="0 0 600 230" aria-label="Nezuko court vers la boîte de Tanjiro, poursuivie par un démon">
+    <defs>
+      <pattern id="carreaux" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#1f7a4d"/><rect width="6" height="6" fill="#111"/><rect x="6" y="6" width="6" height="6" fill="#111"/></pattern>
+    </defs>
+    <rect width="600" height="230" fill="#1e1b4b"/>
+    <circle cx="90" cy="45" r="26" fill="#fef9c3"/><circle cx="100" cy="40" r="22" fill="#1e1b4b"/>
+    <g fill="#fff" opacity=".8"><circle cx="200" cy="30" r="1.5"/><circle cx="300" cy="55" r="1.5"/><circle cx="380" cy="25" r="1.5"/><circle cx="450" cy="60" r="1.5"/><circle cx="540" cy="30" r="1.5"/><circle cx="250" cy="80" r="1.2"/></g>
+    <!-- arbres -->
+    <g fill="#0f2a1d"><path d="M30 190 L55 90 L80 190Z"/><path d="M150 190 L180 70 L210 190Z"/><path d="M290 190 L312 105 L334 190Z"/><path d="M410 190 L440 80 L470 190Z"/></g>
+    <rect y="188" width="600" height="42" fill="#14532d"/><rect y="188" width="600" height="4" fill="#166534"/>
+
+    <!-- Tanjiro + boîte -->
+    <g transform="translate(520,190)">
+      <g id="boite">
+        <rect x="14" y="-74" width="42" height="64" rx="5" fill="#a16207" stroke="#1a1a2e" stroke-width="3"/>
+        <rect id="porte" x="20" y="-68" width="30" height="52" rx="3" fill="#ca8a04" stroke="#1a1a2e" stroke-width="2"/>
+        <circle cx="45" cy="-42" r="2.5" fill="#1a1a2e"/>
+        <path d="M14 -60 L-8 -52 M14 -22 L-8 -22" stroke="#7c2d12" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g class="bob">
+        <rect x="-14" y="-34" width="28" height="30" rx="5" fill="url(#carreaux)" stroke="#1a1a2e" stroke-width="2.5"/>
+        <rect x="-10" y="-6" width="8" height="8" fill="#111"/><rect x="2" y="-6" width="8" height="8" fill="#111"/>
+        <path d="M-14 -30 L-26 -14 M14 -30 L24 -16" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="0" cy="-50" r="17" fill="#fcd9b6" stroke="#1a1a2e" stroke-width="2.5"/>
+        <path d="M-18 -50 Q-20 -72 -4 -70 Q-2 -78 8 -70 Q22 -70 18 -50 Q16 -60 8 -60 Q4 -64 0 -60 Q-8 -60 -10 -52 Q-14 -56 -18 -50Z" fill="#5b2a2a" stroke="#1a1a2e" stroke-width="1.5"/>
+        <path d="M-9 -61 L-6 -53 L-11 -55Z" fill="#b91c1c"/>
+        <circle cx="-6" cy="-47" r="3" fill="#7f1d1d"/><circle cx="7" cy="-47" r="3" fill="#7f1d1d"/><circle cx="-5.3" cy="-48" r="1" fill="#fff"/><circle cx="7.7" cy="-48" r="1" fill="#fff"/>
+        <path d="M-4 -40 Q1 -37 6 -40" stroke="#1a1a2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <rect x="-18" y="-46" width="3.5" height="8" rx="1" fill="#fff" stroke="#1a1a2e" stroke-width=".8"/>
+        <rect x="-9" y="-3" width="7" height="3" fill="#111"/><rect x="2" y="-3" width="7" height="3" fill="#111"/>
+      </g>
+      <g id="bulleT" transform="translate(-95,-100)"><rect width="104" height="26" rx="13" fill="#fff" stroke="#1a1a2e" stroke-width="2"/><text id="bTxt" x="52" y="18" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1a1a2e">Nezuko, vite !</text></g>
+    </g>
+
+    <!-- démon -->
+    <g id="dem" transform="translate(-120,190)">
+      <g class="bob2">
+        <path d="M-26 0 Q-30 -36 0 -44 Q30 -36 26 0Z" fill="#6d28d9" stroke="#1a1a2e" stroke-width="3"/>
+        <path d="M-16 -40 L-22 -62 L-8 -44Z M16 -40 L22 -62 L8 -44Z" fill="#e5e7eb" stroke="#1a1a2e" stroke-width="2"/>
+        <circle cx="-9" cy="-26" r="5" fill="#fef08a" stroke="#1a1a2e" stroke-width="1.5"/><circle cx="9" cy="-26" r="5" fill="#fef08a" stroke="#1a1a2e" stroke-width="1.5"/>
+        <rect x="-9.5" y="-30" width="2.5" height="8" fill="#b91c1c"/><rect x="7" y="-30" width="2.5" height="8" fill="#b91c1c"/>
+        <path d="M-14 -12 Q0 -3 14 -12 L10 -6 L6 -11 L0 -5 L-6 -11 L-10 -6Z" fill="#fff" stroke="#1a1a2e" stroke-width="1.5"/>
+        <path d="M24 -18 l10 -4 M24 -12 l11 0 M24 -6 l10 4" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Nezuko -->
+    <g id="nez" transform="translate(50,190)">
+      <g class="bob">
+        <path d="M-12 -62 Q-26 -30 -14 -12 L-6 -22Z M12 -62 Q26 -30 14 -12 L6 -22Z" fill="#1a1a2e"/>
+        <path d="M-14 -16 Q-14 -8 -10 -10 Z M14 -16 Q14 -8 10 -10 Z" fill="#fb923c"/>
+        <path d="M-11 -34 L11 -34 L15 -4 L-15 -4Z" fill="#f9a8d4" stroke="#1a1a2e" stroke-width="2.5"/>
+        <path d="M-9 -30 l4 6 l4 -6 l4 6 l4 -6 M-10 -18 l5 6 l5 -6 l5 6" stroke="#be185d" stroke-width="1.2" fill="none"/>
+        <rect x="-9" y="-6" width="6" height="6" fill="#fcd9b6"/><rect x="3" y="-6" width="6" height="6" fill="#fcd9b6"/>
+        <circle cx="0" cy="-48" r="15" fill="#fcd9b6" stroke="#1a1a2e" stroke-width="2.5"/>
+        <path d="M-16 -48 Q-18 -66 0 -65 Q18 -66 16 -48 Q12 -58 0 -57 Q-12 -58 -16 -48Z" fill="#1a1a2e"/>
+        <circle cx="-5.5" cy="-48" r="3" fill="#f472b6"/><circle cx="5.5" cy="-48" r="3" fill="#f472b6"/><circle cx="-5" cy="-49" r="1" fill="#fff"/><circle cx="6" cy="-49" r="1" fill="#fff"/>
+        <rect x="-6" y="-41" width="12" height="5" rx="2.5" fill="#65a30d" stroke="#1a1a2e" stroke-width="1.2"/>
+        <path d="M-15 -55 Q0 -62 15 -55" stroke="#f472b6" stroke-width="2" fill="none"/>
+      </g>
+      <g id="nBulle" transform="translate(-16,-92)"><rect width="52" height="22" rx="11" fill="#fff" stroke="#1a1a2e" stroke-width="2"/><text id="nTxt" x="26" y="15" font-size="12" font-weight="700" text-anchor="middle" fill="#1a1a2e">Mmh !</text></g>
+    </g>
+  </svg>
+
+  <div id="carte">
+    <p id="q"></p>
+    <div id="reps"></div>
+    <div id="expl"></div>
+    <button class="btn" id="suiv" style="display:none">Question suivante →</button>
+  </div>
+
+  <div id="fin"><div id="finEmoji" style="font-size:50px"></div><h2 id="finT"></h2><p id="finP"></p><button class="btn" onclick="demarrer()">🔁 Rejouer</button></div>
+</div>
+
+<script>
+// ====== QUESTIONS : modifie ici (question, 3 réponses, index de la bonne réponse, explication) ======
+var QUESTIONS = [
+ {q:"De quoi sont formés les chromosomes ?", r:["De protéines uniquement","D’ADN","De sucres"], b:1, e:"Les chromosomes sont formés d’ADN (Acide DésoxyriboNucléique)."},
+ {q:"Que se passe-t-il pendant l’interphase, avant la division ?", r:["La cellule copie son ADN","La cellule meurt","La cellule perd la moitié de ses chromosomes"], b:0, e:"La quantité d’ADN double : les chromosomes simples deviennent doubles."},
+ {q:"Combien de chromosomes ont les cellules filles après une mitose, chez l’Homme ?", r:["23","46","92"], b:1, e:"La mitose donne 2 cellules identiques à la cellule mère : 46 chromosomes."},
+ {q:"À quoi sert la mitose ?", r:["À fabriquer des gamètes","À la croissance et à la cicatrisation","À changer les caractères héréditaires"], b:1, e:"Elle produit des cellules identiques : croissance, réparation, cicatrisation."},
+ {q:"Un gène, c’est…", r:["Une cellule entière","Un morceau de chromosome qui porte une information pour un caractère","Une version d’un allèle"], b:1, e:"Un gène est un morceau de chromosome donnant une information pour un caractère."},
+ {q:"Un allèle, c’est…", r:["Une version possible d’un gène","Un chromosome en plus","Un organe de la cellule"], b:0, e:"Ex. : les allèles A, B ou O pour le gène des groupes sanguins."},
+ {q:"Un allèle dominant…", r:["s’exprime toujours et masque le récessif","ne s’exprime jamais","n’existe que chez les hommes"], b:0, e:"Le dominant s’exprime à chaque fois, même avec un autre allèle différent."},
+ {q:"Quel allèle du groupe sanguin est récessif ?", r:["A","B","O"], b:2, e:"L’allèle O ne s’exprime que s’il est présent en double (OO)."},
+ {q:"Comment appelle-t-on la photo ordonnée des chromosomes d’une cellule ?", r:["Un caryotype","Un génome","Une mutation"], b:0, e:"Le caryotype classe les chromosomes par paires et par taille."},
+ {q:"Quand on se blesse, la peau se répare grâce à…", r:["la méiose","des divisions cellulaires (mitoses)","une mutation de l’ADN"], b:1, e:"Les cellules se divisent et donnent des cellules filles identiques."}
+];
+var OBJECTIF = 8;      // bonnes réponses pour sauver le naufragé
+var VIES_MAX = 3;
+// ===============================================================================================
+var ordre, i, bonnes, erreurs, verrou;
+function el(x){return document.getElementById(x);}
+function melange(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+
+var X_DEPART=50, X_BOITE=470;
+function setTr(id,x){el(id).setAttribute("transform","translate("+x+",190)");}
+function demarrer(){
+  ordre=melange(QUESTIONS); i=0; bonnes=0; erreurs=0; verrou=false;
+  el("fin").style.display="none"; el("carte").style.display="block";
+  el("nez").style.display=""; el("nBulle").style.display=""; el("nTxt").textContent="Mmh !";
+  el("bTxt").textContent="Nezuko, vite !"; el("porte").setAttribute("fill","#ca8a04");
+  maj(); poser();
+}
+function maj(){
+  var c=""; for(var k=0;k<VIES_MAX;k++) c+= k<VIES_MAX-erreurs?"❤️":"🖤";
+  el("vies").textContent=c;
+  el("prog").textContent="Vers la boîte : "+bonnes+" / "+OBJECTIF;
+  var x=X_DEPART+Math.min(1,bonnes/OBJECTIF)*(X_BOITE-X_DEPART);
+  window._x=x;
+  setTr("nez",x);
+  setTr("dem",x-(260-erreurs*77));
+}
+function poser(){
+  var Q=ordre[i%ordre.length]; verrou=false;
+  el("q").textContent=(i+1)+". "+Q.q; el("expl").textContent=""; el("suiv").style.display="none";
+  var idx=melange([0,1,2]); var box=el("reps"); box.innerHTML="";
+  idx.forEach(function(n){
+    var b=document.createElement("button"); b.className="rep"; b.textContent=Q.r[n];
+    b.onclick=function(){repondre(b,n===Q.b,Q,box);}; box.appendChild(b);
+  });
+}
+function repondre(btn,ok,Q,box){
+  if(verrou)return; verrou=true;
+  Array.prototype.forEach.call(box.children,function(b){b.disabled=true; if(b.textContent===Q.r[Q.b]) b.classList.add("bon");});
+  if(ok){bonnes++; el("expl").innerHTML="✅ <b>Bravo !</b> "+Q.e; el("nTxt").textContent="Mmh !"; el("bTxt").textContent="Bien joué !";}
+  else{erreurs++; btn.classList.add("mauvais"); el("expl").innerHTML="❌ <b>Raté…</b> "+Q.e; el("nTxt").textContent="Mmh !!"; el("bTxt").textContent="Le démon approche !";}
+  maj();
+  if(bonnes>=OBJECTIF){setTimeout(function(){terminer(true);},1100);return;}
+  if(erreurs>=VIES_MAX){setTimeout(function(){terminer(false);},1100);return;}
+  el("suiv").style.display="inline-block";
+}
+el("suiv").onclick=function(){i++;poser();};
+function terminer(gagne){
+  el("carte").style.display="none"; el("fin").style.display="block";
+  if(gagne){
+    setTr("nez",X_BOITE+30); el("nBulle").style.display="none";
+    el("bTxt").textContent="Ouf, elle est à l’abri !";
+    setTimeout(function(){el("nez").style.display="none";el("porte").setAttribute("fill","#facc15");},900);
+    el("finEmoji").textContent="📦💖";
+    el("finT").textContent="Nezuko est en sécurité !";
+    el("finP").textContent="Tu as trouvé "+bonnes+" bonnes réponses. Tu maîtrises ce chapitre !";
+  }else{
+    setTr("dem",window._x-6); el("nTxt").textContent="Aaah !"; el("bTxt").textContent="Nezuko !!!";
+    el("finEmoji").textContent="👹💦";
+    el("finT").textContent="Le démon l’a rattrapée…";
+    el("finP").textContent="Relis ton cours et retente ta chance : Tanjiro compte sur toi !";
+  }
+}
+demarrer();
+</script>
+</body>
+</html>
